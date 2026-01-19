@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ritesh</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #faf9f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+      color: #222;
+    }
+
+    .container {
+      text-align: center;
+      max-width: 520px;
+      width: 90%;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: #666;
+      margin-bottom: 3rem;
+    }
+
+    .links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    a.card {
+      text-decoration: none;
+      color: #111;
+      background: #ffffff;
+      border: 1px solid #e6e6e6;
+      padding: 18px;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.25s ease;
+    }
+
+    a.card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    }
+
+    .icon {
+      font-size: 1.2rem;
+    }
+
+    @media (max-width: 480px) {
+      .links {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 2.4rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Hello!, I am Rishi Prannav.</h1>
+    <div class="subtitle">Welcome to my digital hub</div>
+
+    <div class="links">
+      <a class="card" href="https://yourblog.com" target="_blank">
+        <span class="icon">📚</span> Blog
+      </a>
+
+      <a class="card" href="https://github.com/rishiprannav1" target="_blank">
+        <span class="icon">🐙</span> GitHub
+      </a>
+
+      <a class="card" href="https://www.linkedin.com/in/rishi-prannav-b3596a286/" target="_blank">
+        <span class="icon">💼</span> LinkedIn
+      </a>
+
+      <a class="card" href="https://www.instagram.com/riotz_rishi/" target="_blank">
+        <span class="icon">@</span> Instagram
+      </a>
+    </div>
+  </div>
+</body>
+</html>
