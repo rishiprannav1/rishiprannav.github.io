@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Search Lens | Rishi Prannav</title>
+    <link rel="stylesheet" href="../style.css" />
+    <script defer src="rank.js"></script>
+    <script defer src="search.js"></script>
+  </head>
+  <body class="lab">
+    <header>
+      <a class="brand" href="../" aria-label="Rishi Prannav home"
+        ><b>RP</b><span>Rishi Prannav</span></a
+      >
+      <nav>
+        <a href="../">Portfolio</a
+        ><a href="https://github.com/rishiprannav1/rishiprannav.github.io/tree/main/search"
+          >Source<i class="out" aria-hidden="true"></i
+        ></a>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <div class="eyebrow">02 / Information retrieval</div>
+        <h1>Search Lens</h1>
+        <p>
+          Which project best matches a role? Search by skill or topic and see how much each term
+          contributes to the ranking.
+        </p>
+      </div>
+      <section class="panel" aria-label="Project search">
+        <label for="query"><strong>Search seven projects</strong></label>
+        <input
+          type="search"
+          id="query"
+          value="python fraud"
+          placeholder="Try a skill or topic"
+          maxlength="160"
+        />
+        <div class="options">
+          <button>Python fraud</button><button>React health</button><button>JavaScript</button
+          ><button data-all>All projects</button>
+        </div>
+        <div class="pair">
+          <label for="length">Length normalization (b)</label
+          ><output id="factor" for="length"></output>
+        </div>
+        <input id="length" type="range" min="0" max="1" value="0.75" step="0.05" />
+        <p class="note">
+          At 0, document length has no effect. At 1, shorter descriptions get the strongest boost
+          for the same number of matching words.
+        </p>
+      </section>
+      <p id="summary" class="mono" role="status"></p>
+      <div id="results"></div>
+      <section class="help">
+        <h2>How the ranking works</h2>
+        <p>
+          BM25 gives rare words more weight. Try “Python fraud”. More projects mention Python than
+          fraud, so a match on fraud contributes more when other factors are equal.
+        </p>
+        <p>
+          Search runs locally over each title, description and list of skills. It matches any exact
+          word, ignores case and counts repeated query terms once. Bars show scores relative to the
+          top result for this query. Scores are sums of term weights, not probabilities.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <a href="../">Back to portfolio</a
+      ><a href="../threshold/">Try Threshold Lab<i class="out next" aria-hidden="true"></i></a>
+    </footer>
+  </body>
+</html>

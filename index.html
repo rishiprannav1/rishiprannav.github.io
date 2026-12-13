@@ -1,113 +1,219 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Ritesh</title>
-
-  <!-- Google Font -->
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      height: 100vh;
-      background: #faf9f6;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Inter', sans-serif;
-      color: #222;
-    }
-
-    .container {
-      text-align: center;
-      max-width: 520px;
-      width: 90%;
-    }
-
-    h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: 3rem;
-      font-weight: 600;
-      margin-bottom: 0.4rem;
-    }
-
-    .subtitle {
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      color: #666;
-      margin-bottom: 3rem;
-    }
-
-    .links {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-
-    a.card {
-      text-decoration: none;
-      color: #111;
-      background: #ffffff;
-      border: 1px solid #e6e6e6;
-      padding: 18px;
-      border-radius: 14px;
-      font-size: 1.05rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      transition: all 0.25s ease;
-    }
-
-    a.card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
-    }
-
-    .icon {
-      font-size: 1.2rem;
-    }
-
-    @media (max-width: 480px) {
-      .links {
-        grid-template-columns: 1fr;
-      }
-
-      h1 {
-        font-size: 2.4rem;
-      }
-    }
-  </style>
-</head>
-
-<body>
-  <div class="container">
-    <h1>Hello!, I am Rishi Prannav.</h1>
-    <div class="subtitle">Welcome to my digital hub</div>
-
-    <div class="links">
-      <a class="card" href="https://yourblog.com" target="_blank">
-        <span class="icon">📚</span> Blog
-      </a>
-
-      <a class="card" href="https://github.com/rishiprannav1" target="_blank">
-        <span class="icon">🐙</span> GitHub
-      </a>
-
-      <a class="card" href="https://www.linkedin.com/in/rishi-prannav-b3596a286/" target="_blank">
-        <span class="icon">💼</span> LinkedIn
-      </a>
-
-      <a class="card" href="https://www.instagram.com/riotz_rishi/" target="_blank">
-        <span class="icon">@</span> Instagram
-      </a>
-    </div>
-  </div>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rishi Prannav | Machine learning &amp; software projects</title>
+    <meta
+      name="description"
+      content="Explore Rishi Prannav’s interactive machine learning and search demos, Python projects and React prototypes. Graduating in 2029."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="surface.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./" aria-label="Rishi Prannav home"
+        ><b>RP</b><span>Rishi Prannav</span></a
+      >
+      <nav>
+        <a href="#demos">Demos</a><a href="#projects">Projects</a
+        ><a href="https://github.com/rishiprannav1">GitHub<i class="out" aria-hidden="true"></i></a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow"><span class="dot"></span>AI &amp; software · Class of 2029</div>
+          <h1>Rishi Prannav</h1>
+          <p>
+            I build machine learning tools and web apps. I’m especially interested in how people
+            interpret model scores, search results and health data.
+          </p>
+          <div class="badges">
+            <span>Python</span><span>scikit-learn</span><span>pandas</span><span>React</span
+            ><span>TypeScript</span>
+          </div>
+          <div class="links">
+            <a class="primary" href="mailto:rishiprannav01@gmail.com"
+              >Email me<i class="out" aria-hidden="true"></i></a
+            ><a href="https://www.linkedin.com/in/rishi-prannav-b3596a286/"
+              >LinkedIn<i class="out" aria-hidden="true"></i
+            ></a>
+          </div>
+          <p class="note" style="font-size: 0.95rem">
+            Open to AI/ML and software engineering internships.
+          </p>
+        </div>
+        <canvas width="1200" height="920" aria-hidden="true"></canvas>
+      </section>
+      <section id="demos">
+        <div class="row">
+          <h2>Interactive demos</h2>
+          <a href="https://github.com/rishiprannav1/rishiprannav.github.io"
+            >View source<i class="out" aria-hidden="true"></i
+          ></a>
+        </div>
+        <div class="duo">
+          <article class="demo">
+            <svg viewBox="0 0 440 90" aria-hidden="true">
+              <defs>
+                <pattern id="stripe" width="6" height="6" patternUnits="userSpaceOnUse">
+                  <path d="M0 6 6 0" stroke="#99c9bc" />
+                </pattern>
+              </defs>
+              <path
+                d="M0 85C75 85 56 9 130 9S196 85 274 85Z"
+                fill="url(#stripe)"
+                stroke="#00776a"
+                stroke-width="2"
+              />
+              <path
+                d="M147 85C272 85 236 29 320 29S385 85 440 85Z"
+                stroke="#d35419"
+                stroke-width="2"
+                fill="#f483391f"
+              />
+              <path d="M234 3V90" stroke="#193939" stroke-dasharray="4 3" />
+              <circle cx="234" cy="8" r="5" fill="#193939" />
+            </svg>
+            <div class="eyebrow">01 / Applied machine learning</div>
+            <h3>Threshold Lab</h3>
+            <p>
+              How many valid claims get flagged when you try to catch more fraud? Move the cutoff
+              and see the tradeoff across 1,000 insurance claims.
+            </p>
+            <div class="links">
+              <a class="primary" href="threshold/"
+                >Try the model<i class="out next" aria-hidden="true"></i></a
+              ><a href="https://github.com/rishiprannav1/rishiprannav.github.io/tree/main/threshold"
+                >Code<i class="out" aria-hidden="true"></i
+              ></a>
+            </div>
+          </article>
+          <article class="demo">
+            <svg viewBox="0 0 440 90" aria-hidden="true">
+              <g fill="#dfece5">
+                <rect y="6" width="440" height="17" />
+                <rect y="36" width="440" height="17" />
+                <rect y="66" width="440" height="17" />
+              </g>
+              <g fill="#08786b">
+                <rect y="6" width="276" height="17" />
+                <rect y="36" width="192" height="17" />
+                <rect y="66" width="88" height="17" />
+              </g>
+              <path d="M281 6h92v17h-92zM197 36h68v17h-68zM93 66h20v17H93z" fill="#e76b2a" />
+            </svg>
+            <div class="eyebrow">02 / Information retrieval</div>
+            <h3>Search Lens</h3>
+            <p>
+              Search my projects by skill or topic. See which words matter most to the BM25 ranking
+              algorithm and how document length changes the scores.
+            </p>
+            <div class="links">
+              <a class="primary" href="search/"
+                >Explore search<i class="out next" aria-hidden="true"></i></a
+              ><a href="https://github.com/rishiprannav1/rishiprannav.github.io/tree/main/search"
+                >Code<i class="out" aria-hidden="true"></i
+              ></a>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="projects">
+        <div class="row">
+          <h2>Selected projects</h2>
+          <a href="search/">Search by skill<i class="out next" aria-hidden="true"></i></a>
+        </div>
+        <article class="project">
+          <div>
+            <h3>
+              <a
+                href="https://github.com/rishiprannav1/insurance_fraud_detection/blob/main/model.py"
+                >Insurance Fraud Detection<i class="out" aria-hidden="true"></i
+              ></a>
+            </h3>
+            <small>Python · scikit-learn · Flask</small>
+          </div>
+          <p>
+            I compared six classifiers on 1,000 auto claims using five-fold cross-validation.
+            Explore precision and recall on the same dataset in
+            <a href="threshold/">Threshold Lab</a>.
+          </p>
+        </article>
+        <article class="project">
+          <div>
+            <h3>
+              <a href="https://github.com/rishiprannav1/NurtureCare-AI"
+                >NurtureCare AI<i class="out" aria-hidden="true"></i
+              ></a>
+            </h3>
+            <small>Python · pandas · Streamlit</small>
+          </div>
+          <p>
+            A hackathon prototype that turns a synthetic newborn care log into feeding counts, sleep
+            totals and reminders.
+            <a href="https://github.com/rishiprannav1/NurtureCare-AI/blob/main/tests/test_core.py"
+              >Tests</a
+            >
+            cover the tracker and reminder logic.
+          </p>
+        </article>
+        <article class="project">
+          <div>
+            <h3>
+              <a href="https://github.com/rishiprannav1/NICU_Hypoxia"
+                >NICU Hypoxia Dashboard<i class="out" aria-hidden="true"></i
+              ></a>
+            </h3>
+            <small>React · TypeScript · Supabase</small>
+          </div>
+          <p>
+            A dashboard for exploring simulated changes in neonatal vital signs. The prototype plots
+            trends and displays Gemini-generated risk summaries for demonstration only.
+          </p>
+        </article>
+        <article class="project">
+          <div>
+            <h3>
+              <a href="https://github.com/rishiprannav1/Guardian-Link"
+                >Guardian Link<i class="out" aria-hidden="true"></i
+              ></a>
+            </h3>
+            <small>React · TypeScript · Gemini</small>
+          </div>
+          <p>
+            A vehicle telemetry simulator that charts speed and acceleration, then shows how a
+            simulated impact can trigger an incident report.
+          </p>
+        </article>
+        <article class="project">
+          <div>
+            <h3>
+              <a href="https://github.com/rishiprannav1/Kaleidoscope"
+                >Kaleidoscope<i class="out" aria-hidden="true"></i
+              ></a>
+            </h3>
+            <small>JavaScript · p5.js</small>
+          </div>
+          <p>
+            A drawing tool that mirrors each brushstroke around a central point. Change the symmetry
+            with number keys and export the result as a PNG.
+          </p>
+        </article>
+      </section>
+    </main>
+    <footer>
+      <span>Rishi Prannav · Class of 2029</span>
+      <nav>
+        <a href="mailto:rishiprannav01@gmail.com">Email<i class="out" aria-hidden="true"></i></a
+        ><a href="https://www.linkedin.com/in/rishi-prannav-b3596a286/"
+          >LinkedIn<i class="out" aria-hidden="true"></i></a
+        ><a href="https://www.instagram.com/riotz_rishi/"
+          >Instagram<i class="out" aria-hidden="true"></i
+        ></a>
+      </nav>
+    </footer>
+  </body>
 </html>

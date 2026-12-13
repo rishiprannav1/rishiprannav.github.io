@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Threshold Lab | Rishi Prannav</title>
+    <link rel="stylesheet" href="../style.css" />
+    <script defer src="counts.js"></script>
+    <script defer src="lab.js"></script>
+  </head>
+  <body class="lab">
+    <header>
+      <a class="brand" href="../" aria-label="Rishi Prannav home"
+        ><b>RP</b><span>Rishi Prannav</span></a
+      >
+      <nav>
+        <a href="../">Portfolio</a
+        ><a href="https://github.com/rishiprannav1/rishiprannav.github.io/tree/main/threshold"
+          >Source<i class="out" aria-hidden="true"></i
+        ></a>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <div class="eyebrow">01 / Applied machine learning</div>
+        <h1>Threshold Lab</h1>
+        <p>
+          A model scores each auto claim. Which claims should go to a reviewer? Lower the cutoff to
+          catch more fraud and see how the workload changes.
+        </p>
+      </div>
+      <section class="panel" aria-label="Model evaluation">
+        <div class="pair">
+          <label for="threshold"><strong>Flag scores at or above</strong></label
+          ><output id="cutoff" for="threshold"></output>
+        </div>
+        <input type="range" id="threshold" min="0" max="100" value="50" />
+        <div class="options">
+          <button data-value="10">10% cutoff</button><button data-value="50">50% cutoff</button
+          ><button data-value="65">65% cutoff</button>
+        </div>
+        <div aria-live="polite">
+          <div class="stats">
+            <div><span class="stat">For review</span><b id="work"></b></div>
+            <div><span class="stat">Precision</span><b id="precision"></b></div>
+            <div><span class="stat">Recall</span><b id="recall"></b></div>
+          </div>
+          <div class="pair"><span>Fraud caught</span><strong id="caught"></strong></div>
+          <div class="bar"><i id="hits"></i></div>
+          <div class="pair"><span>Valid claims flagged</span><strong id="false"></strong></div>
+          <div class="bar orange"><i id="misses"></i></div>
+          <p id="summary"></p>
+        </div>
+      </section>
+      <section class="help">
+        <h2>Reading the results</h2>
+        <p>
+          <strong>Precision</strong> measures how many flagged claims were fraudulent.
+          <strong>Recall</strong> measures how much of the fraud the model caught. With 247 fraud
+          cases in 1,000 claims, a model that flags nothing would still get 75.3% accuracy.
+        </p>
+        <p>
+          I trained a logistic regression model using five stratified folds. Each claim was scored
+          once by a model that had never seen it. The page uses aggregate counts from those
+          predictions. Several cutoffs can produce identical results when no scores fall between
+          them.
+        </p>
+        <p class="note">
+          Educational experiment using the
+          <a
+            href="https://github.com/rishiprannav1/insurance_fraud_detection/blob/main/insurance_claims.csv"
+            >auto claims dataset</a
+          >. The cutoffs are exploratory. Real insurance decisions would require independent
+          validation and a fairness review.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <a href="../">Back to portfolio</a
+      ><a href="../search/">Try Search Lens<i class="out next" aria-hidden="true"></i></a>
+    </footer>
+  </body>
+</html>
