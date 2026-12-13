@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="../assets/mark.svg" />
     <title>Threshold Lab | Rishi Prannav</title>
     <link rel="stylesheet" href="../style.css" />
     <script defer src="counts.js"></script>
@@ -11,7 +12,7 @@
   <body class="lab">
     <header>
       <a class="brand" href="../" aria-label="Rishi Prannav home"
-        ><b>RP</b><span>Rishi Prannav</span></a
+        ><img src="../assets/mark.svg" width="38" height="38" alt="" /><span>Rishi Prannav</span></a
       >
       <nav>
         <a href="../">Portfolio</a
@@ -52,12 +53,29 @@
           <p id="summary"></p>
         </div>
       </section>
-      <section class="help">
-        <h2>Reading the results</h2>
+      <section class="help" id="case-study">
+        <div class="eyebrow">Project notes · Rishi Prannav</div>
+        <h2>Why 75.3% accuracy can miss every fraud case</h2>
+        <p>
+          Suppose a reviewer clears every claim without looking. In this dataset, they would get 753
+          of 1,000 decisions right and miss all 247 cases of fraud. That’s why I wanted to see the
+          review queue alongside the model score.
+        </p>
+        <h3>What changes when the cutoff moves?</h3>
+        <p>
+          At <a href="?cutoff=50#threshold">50%</a>, the model sends 245 claims for review. Of
+          these, 147 were fraudulent and 98 were valid. At <a href="?cutoff=10#threshold">10%</a>,
+          the queue grows to 703 claims. It catches 211 fraud cases, but reviewers also have to
+          check 492 valid claims.
+        </p>
+        <p>
+          That’s <strong>458 extra reviews for 64 additional fraud cases</strong>. The next question
+          I’d ask a team is how many claims they can actually review in a day.
+        </p>
+        <h3>How I measured the tradeoff</h3>
         <p>
           <strong>Precision</strong> measures how many flagged claims were fraudulent.
-          <strong>Recall</strong> measures how much of the fraud the model caught. With 247 fraud
-          cases in 1,000 claims, a model that flags nothing would still get 75.3% accuracy.
+          <strong>Recall</strong> measures how much of the fraud the model caught.
         </p>
         <p>
           I trained a logistic regression model using five stratified folds. Each claim was scored

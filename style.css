@@ -1,9 +1,16 @@
+@font-face {
+  font-family: DM;
+  src: url(assets/dm-sans.woff2) format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
 :root {
-  --ink: #102e32;
-  --green: #006e62;
-  --line: #cbd7cf;
-  --sub: #425d5d;
-  --paper: #f8f9f4;
+  --ink: #101529;
+  --green: #2648ed;
+  --line: #dfe3ef;
+  --sub: #505870;
+  --paper: #f8faff;
   --hot: #c74a15;
 }
 * {
@@ -13,7 +20,7 @@ body {
   color: var(--ink);
   background: var(--paper);
   font:
-    17px/1.55 system-ui,
+    17px/1.55 DM,
     sans-serif;
   margin: auto;
   width: min(1120px, 90%);
@@ -24,7 +31,7 @@ a {
   text-decoration-thickness: 1px;
 }
 a:hover {
-  color: #a93b0c;
+  color: #1531af;
   text-decoration: underline;
 }
 :focus-visible {
@@ -72,8 +79,8 @@ footer a,
 .brand b {
   display: grid;
   place-items: center;
-  border-radius: 50%;
-  background: var(--ink);
+  border-radius: 12px;
+  background: var(--green);
   color: white;
   width: 40px;
   height: 40px;
@@ -86,13 +93,6 @@ footer {
   padding: 28px 0 44px;
   color: var(--sub);
   font-size: 0.92rem;
-}
-.hero {
-  display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  align-items: center;
-  gap: 1rem;
-  padding: 64px 0 58px;
 }
 h1,
 h2,
@@ -124,10 +124,6 @@ p {
   color: var(--sub);
   max-width: 65ch;
 }
-.hero p {
-  font-size: clamp(17px, 1.6vw, 20px);
-  max-width: 48ch;
-}
 .eyebrow,
 .mono,
 small {
@@ -141,104 +137,12 @@ small {
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }
-.dot {
-  display: inline-block;
-  background: #e66126;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  margin-right: 9px;
-}
-.links {
-  margin: 25px 0 0;
-}
-a.primary {
-  padding: 11px 21px;
-  background: var(--ink);
-  color: white;
-  border-radius: 7px;
-}
-.primary:hover {
-  background: var(--green);
-  text-decoration: none;
-}
-.badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 20px;
-}
-.badges span,
-.tag {
-  display: inline-block;
-  font:
-    500 0.82rem/1.4 ui-monospace,
-    monospace;
-  border: 1px solid var(--line);
-  padding: 4px 9px;
-  border-radius: 5px;
-  color: var(--sub);
-}
-canvas {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-.row {
-  padding: 28px 0 24px;
-  border-top: 1px solid var(--line);
-}
-.duo {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 22px;
-  margin-bottom: 52px;
-}
 .demo,
 .panel {
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 14px;
   padding: clamp(20px, 3.1vw, 35px);
-}
-.demo {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-.demo h3 {
-  margin: 14px 0 10px;
-  font-size: 1.9rem;
-}
-.demo p {
-  flex: 1;
-}
-.demo svg {
-  width: 100%;
-  height: auto;
-  margin-bottom: 13px;
-}
-.demo .links {
-  width: 100%;
-  justify-content: space-between;
-}
-.project {
-  display: grid;
-  grid-template-columns: 1fr 1.5fr;
-  gap: 12px 32px;
-  padding: 27px 0;
-  border-top: 1px solid var(--line);
-}
-.project a {
-  text-decoration: none;
-}
-.project a:hover {
-  text-decoration: underline;
-}
-.project small {
-  display: block;
-  margin-top: 9px;
-  color: var(--sub);
 }
 .intro {
   margin: 56px 0 32px;
@@ -262,7 +166,7 @@ input[type="search"] {
   color: var(--ink);
   font: inherit;
   background: var(--paper);
-  border: 1px solid #91a8a2;
+  border: 1px solid #b0bddd;
   border-radius: 6px;
   padding: 10px 12px;
   cursor: text;
@@ -274,7 +178,7 @@ output {
 }
 button {
   background: white;
-  border: 1px solid #a9bdb7;
+  border: 1px solid #b0bddd;
   border-radius: 18px;
   color: var(--green);
   padding: 7px 13px;
@@ -282,7 +186,7 @@ button {
   font-size: 0.9rem;
 }
 button:hover {
-  background: #e4f1e8;
+  background: #edf1ff;
 }
 .options {
   display: flex;
@@ -310,7 +214,7 @@ button:hover {
 .bar {
   border-radius: 4px;
   overflow: hidden;
-  background: #e9eee9;
+  background: #e1e7f7;
   height: 17px;
   margin: 8px 0 18px;
 }
@@ -345,22 +249,6 @@ button:hover {
   margin: 26px 0 8px;
 }
 @media (max-width: 780px) {
-  .hero,
-  .duo,
-  .project {
-    grid-template-columns: 1fr;
-  }
-  .hero {
-    padding: 38px 0;
-    gap: 0;
-  }
-  .hero canvas {
-    max-width: 410px;
-    margin: 12px auto -8px;
-  }
-  .hero h1 {
-    font-size: clamp(42px, 11.8vw, 76px);
-  }
   nav,
   header,
   .row,
@@ -438,4 +326,14 @@ button:hover {
   border-top: 1.6px solid currentColor;
   border-right: 1.6px solid currentColor;
   transform: translateY(-50%) rotate(45deg);
+}
+
+.help h3 {
+  margin-top: 26px;
+}
+.help .eyebrow {
+  margin-bottom: 12px;
+}
+#case-study {
+  scroll-margin-top: 32px;
 }

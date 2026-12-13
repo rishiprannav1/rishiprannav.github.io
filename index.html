@@ -3,217 +3,296 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Rishi Prannav | Machine learning &amp; software projects</title>
+    <title>Rishi Prannav — Machine Learning &amp; Software Developer</title>
     <meta
       name="description"
-      content="Explore Rishi Prannav’s interactive machine learning and search demos, Python projects and React prototypes. Graduating in 2029."
+      content="Try Rishi Prannav’s machine learning and search demos, explore seven projects, and download his résumé. Open to internships and early-career roles."
     />
-    <link rel="stylesheet" href="style.css" />
+    <meta property="og:title" content="Rishi Prannav | Machine Learning &amp; Software Developer" />
+    <meta
+      property="og:description"
+      content="Explore seven projects, try the demos and download my résumé. Open to internships and early-career roles."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://rishiprannav1.github.io/rishiprannav.github.io/" />
+    <meta
+      property="og:image"
+      content="https://rishiprannav1.github.io/rishiprannav.github.io/assets/preview.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Rishi Prannav, machine learning and software developer, with a 3D blue trefoil made of dots."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://rishiprannav1.github.io/rishiprannav.github.io/" />
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="preload" as="font" href="assets/dm-sans.woff2" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="portfolio.css" />
     <script defer src="surface.js"></script>
+    <script defer src="threshold/counts.js"></script>
+    <script defer src="search/rank.js"></script>
+    <script defer src="search/projects.js"></script>
+    <script defer src="portfolio.js"></script>
   </head>
-  <body>
+  <body id="top">
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none" aria-hidden="true">
+      <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" /></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7" /></symbol>
+      <symbol id="download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+      </symbol>
+      <symbol id="mail" viewBox="0 0 24 24">
+        <rect x="2" y="4" width="20" height="16" rx="3" />
+        <path d="m3 6 9 7 9-7" />
+      </symbol>
+      <symbol id="link" viewBox="0 0 24 24">
+        <path d="M9 15l6-6m-5-2 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3" />
+      </symbol>
+      <symbol id="spin" viewBox="0 0 24 24"><path d="M9 17a10 5 0 1 1 7 0M6 13l4 4-4 3" /></symbol>
+      <symbol id="glass" viewBox="0 0 24 24">
+        <circle cx="10" cy="10" r="7" />
+        <path d="m15 15 6 6" />
+      </symbol>
+      <symbol id="in" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          fill-rule="evenodd"
+          d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2ZM5 9h3v10H5zm1.5-5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6ZM10 9v10h3v-5.4c0-2.8 4-3 4 0V19h3v-6c0-5-5-5-7-2.8V9Z"
+        />
+      </symbol>
+      <symbol id="git" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.2.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2 0 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11.5 11.5 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.1c0 .4.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"
+        />
+      </symbol>
+    </svg>
+    <a href="#main" class="skip">Skip to content</a>
     <header>
-      <a class="brand" href="./" aria-label="Rishi Prannav home"
-        ><b>RP</b><span>Rishi Prannav</span></a
-      >
-      <nav>
-        <a href="#demos">Demos</a><a href="#projects">Projects</a
-        ><a href="https://github.com/rishiprannav1">GitHub<i class="out" aria-hidden="true"></i></a>
-      </nav>
+      <div class="wrap nav">
+        <a href="#top" class="brand"
+          ><img src="assets/mark.svg" width="38" height="38" alt="" />Rishi Prannav</a
+        >
+        <nav aria-label="Primary">
+          <a href="#demos">Demos</a><a href="#projects">Projects</a><a href="#about">About</a>
+        </nav>
+        <a href="#contact" class="btn ink"
+          >Get in touch <svg><use href="#up" /></svg
+        ></a>
+      </div>
     </header>
-    <main>
-      <section class="hero">
-        <div>
-          <div class="eyebrow"><span class="dot"></span>AI &amp; software · Class of 2029</div>
-          <h1>Rishi Prannav</h1>
-          <p>
-            I build machine learning tools and web apps. I’m especially interested in how people
-            interpret model scores, search results and health data.
-          </p>
-          <div class="badges">
-            <span>Python</span><span>scikit-learn</span><span>pandas</span><span>React</span
-            ><span>TypeScript</span>
+    <main id="main">
+      <div class="lead">
+        <section class="wrap hero" aria-labelledby="name">
+          <div class="bio">
+            <div class="availability">
+              <span></span>Open to internships &amp; early-career roles
+            </div>
+            <h1 id="name">Rishi Prannav<span>.</span></h1>
+            <p class="role">Machine learning &amp; software developer</p>
+            <p class="summary">
+              I use Python, React and TypeScript to build tools that explain model predictions and
+              search rankings. I’m a student graduating in 2029.
+            </p>
+            <div class="actions">
+              <a href="#demos" class="btn blue"
+                >Explore my work <svg><use href="#down" /></svg></a
+              ><a class="btn" href="Rishi-Prannav-Resume.pdf" download
+                ><svg><use href="#download" /></svg>Download résumé</a
+              >
+            </div>
+            <div class="social">
+              <a href="https://github.com/rishiprannav1"
+                ><svg><use href="#git" /></svg>GitHub</a
+              ><a href="https://www.linkedin.com/in/rishi-prannav-b3596a286/"
+                ><svg><use href="#in" /></svg>LinkedIn</a
+              ><a href="mailto:rishiprannav01@gmail.com"
+                ><svg><use href="#mail" /></svg>Email</a
+              >
+            </div>
           </div>
-          <div class="links">
-            <a class="primary" href="mailto:rishiprannav01@gmail.com"
-              >Email me<i class="out" aria-hidden="true"></i></a
-            ><a href="https://www.linkedin.com/in/rishi-prannav-b3596a286/"
-              >LinkedIn<i class="out" aria-hidden="true"></i
-            ></a>
+          <div class="art">
+            <canvas
+              id="knot"
+              tabindex="0"
+              role="img"
+              aria-label="Trefoil knot. Drag or use the arrow keys to rotate."
+              width="1200"
+              height="1100"
+            ></canvas>
+            <button id="rotate" aria-label="Rotate 3D knot">
+              <svg><use href="#spin" /></svg>Drag to rotate
+            </button>
           </div>
-          <p class="note" style="font-size: 0.95rem">
-            Open to AI/ML and software engineering internships.
-          </p>
-        </div>
-        <canvas width="1200" height="920" aria-hidden="true"></canvas>
-      </section>
-      <section id="demos">
-        <div class="row">
-          <h2>Interactive demos</h2>
-          <a href="https://github.com/rishiprannav1/rishiprannav.github.io"
-            >View source<i class="out" aria-hidden="true"></i
+        </section>
+      </div>
+      <section class="wrap block" id="demos">
+        <div class="cap">Live demos</div>
+        <div class="heading">
+          <h2>Try my work</h2>
+          <a href="#projects"
+            >All projects <svg><use href="#down" /></svg
           ></a>
         </div>
-        <div class="duo">
+        <div class="twins">
           <article class="demo">
-            <svg viewBox="0 0 440 90" aria-hidden="true">
-              <defs>
-                <pattern id="stripe" width="6" height="6" patternUnits="userSpaceOnUse">
-                  <path d="M0 6 6 0" stroke="#99c9bc" />
-                </pattern>
-              </defs>
-              <path
-                d="M0 85C75 85 56 9 130 9S196 85 274 85Z"
-                fill="url(#stripe)"
-                stroke="#00776a"
-                stroke-width="2"
-              />
-              <path
-                d="M147 85C272 85 236 29 320 29S385 85 440 85Z"
-                stroke="#d35419"
-                stroke-width="2"
-                fill="#f483391f"
-              />
-              <path d="M234 3V90" stroke="#193939" stroke-dasharray="4 3" />
-              <circle cx="234" cy="8" r="5" fill="#193939" />
-            </svg>
-            <div class="eyebrow">01 / Applied machine learning</div>
-            <h3>Threshold Lab</h3>
-            <p>
-              How many valid claims get flagged when you try to catch more fraud? Move the cutoff
-              and see the tradeoff across 1,000 insurance claims.
-            </p>
-            <div class="links">
-              <a class="primary" href="threshold/"
-                >Try the model<i class="out next" aria-hidden="true"></i></a
-              ><a href="https://github.com/rishiprannav1/rishiprannav.github.io/tree/main/threshold"
-                >Code<i class="out" aria-hidden="true"></i
-              ></a>
+            <div class="play sky">
+              <div class="between">
+                <label for="cut">Fraud score cutoff</label
+                ><output for="cut" id="percent">50%</output>
+              </div>
+              <input id="cut" type="range" min="0" max="100" value="50" />
+              <div class="matrix" aria-hidden="true"></div>
+              <div class="legend" aria-live="polite">
+                <span id="caught"></span><span id="errors"></span><span id="others"></span>
+              </div>
+            </div>
+            <div class="copy">
+              <div class="cap">Machine learning</div>
+              <h3>Threshold Lab</h3>
+              <p>
+                How many valid claims get flagged when you lower the cutoff? Explore the tradeoff on
+                1,000 auto claims using predictions from five test folds.
+              </p>
+              <div class="between">
+                <a href="threshold/" class="jump"
+                  >Explore results <svg><use href="#up" /></svg></a
+                ><a
+                  class="code"
+                  href="https://github.com/rishiprannav1/rishiprannav.github.io/tree/main/threshold"
+                  ><svg><use href="#git" /></svg>Code</a
+                >
+              </div>
             </div>
           </article>
           <article class="demo">
-            <svg viewBox="0 0 440 90" aria-hidden="true">
-              <g fill="#dfece5">
-                <rect y="6" width="440" height="17" />
-                <rect y="36" width="440" height="17" />
-                <rect y="66" width="440" height="17" />
-              </g>
-              <g fill="#08786b">
-                <rect y="6" width="276" height="17" />
-                <rect y="36" width="192" height="17" />
-                <rect y="66" width="88" height="17" />
-              </g>
-              <path d="M281 6h92v17h-92zM197 36h68v17h-68zM93 66h20v17H93z" fill="#e76b2a" />
-            </svg>
-            <div class="eyebrow">02 / Information retrieval</div>
-            <h3>Search Lens</h3>
-            <p>
-              Search my projects by skill or topic. See which words matter most to the BM25 ranking
-              algorithm and how document length changes the scores.
-            </p>
-            <div class="links">
-              <a class="primary" href="search/"
-                >Explore search<i class="out next" aria-hidden="true"></i></a
-              ><a href="https://github.com/rishiprannav1/rishiprannav.github.io/tree/main/search"
-                >Code<i class="out" aria-hidden="true"></i
-              ></a>
+            <div class="play lilac">
+              <label for="terms">Search my projects by skill or topic</label>
+              <div class="search">
+                <svg><use href="#glass" /></svg
+                ><input
+                  type="search"
+                  id="terms"
+                  maxlength="96"
+                  placeholder="Try React or health"
+                  value="Python fraud"
+                />
+              </div>
+              <div class="ranking" aria-live="polite"></div>
+            </div>
+            <div class="copy">
+              <div class="cap">Information retrieval</div>
+              <h3>Search Lens</h3>
+              <p>
+                Why did one project rank above another? Search seven projects, then inspect how each
+                word contributes to its BM25 relevance score.
+              </p>
+              <div class="between">
+                <a class="jump" id="inspect" href="search/"
+                  >Inspect ranking <svg><use href="#up" /></svg></a
+                ><a
+                  class="code"
+                  href="https://github.com/rishiprannav1/rishiprannav.github.io/tree/main/search"
+                  ><svg><use href="#git" /></svg>Code</a
+                >
+              </div>
             </div>
           </article>
         </div>
       </section>
-      <section id="projects">
-        <div class="row">
-          <h2>Selected projects</h2>
-          <a href="search/">Search by skill<i class="out next" aria-hidden="true"></i></a>
+      <section class="wrap block" id="projects">
+        <div class="cap">Project archive</div>
+        <div class="heading">
+          <h2>Selected work</h2>
+          <a href="https://github.com/rishiprannav1?tab=repositories"
+            >GitHub <svg><use href="#up" /></svg
+          ></a>
         </div>
-        <article class="project">
-          <div>
-            <h3>
-              <a
-                href="https://github.com/rishiprannav1/insurance_fraud_detection/blob/main/model.py"
-                >Insurance Fraud Detection<i class="out" aria-hidden="true"></i
-              ></a>
-            </h3>
-            <small>Python · scikit-learn · Flask</small>
-          </div>
+        <div class="filters" role="group" aria-label="Project filters">
+          <button aria-pressed="true" data-filter="all">All work</button
+          ><button aria-pressed="false" data-filter="ml">AI &amp; data</button
+          ><button aria-pressed="false" data-filter="web">Web development</button
+          ><button aria-pressed="false" data-filter="health">Health tech</button>
+        </div>
+        <div id="list"></div>
+        <noscript
+          ><a href="https://github.com/rishiprannav1/rishiprannav1"
+            >Browse the seven projects on GitHub</a
+          ></noscript
+        >
+      </section>
+      <section class="wrap block about" id="about">
+        <div>
+          <div class="cap">About me</div>
+          <h2>How I work</h2>
           <p>
-            I compared six classifiers on 1,000 auto claims using five-fold cross-validation.
-            Explore precision and recall on the same dataset in
-            <a href="threshold/">Threshold Lab</a>.
+            I like starting with a question someone can test. In my insurance project, a classifier
+            could get 75.3% accuracy by ignoring every fraud case. I built Threshold Lab so anyone
+            could see
+            <a href="threshold/#case-study" style="color: var(--blue); text-decoration: underline"
+              >what that number hides</a
+            >.
           </p>
-        </article>
-        <article class="project">
-          <div>
-            <h3>
-              <a href="https://github.com/rishiprannav1/NurtureCare-AI"
-                >NurtureCare AI<i class="out" aria-hidden="true"></i
-              ></a>
-            </h3>
-            <small>Python · pandas · Streamlit</small>
-          </div>
           <p>
-            A hackathon prototype that turns a synthetic newborn care log into feeding counts, sleep
-            totals and reminders.
-            <a href="https://github.com/rishiprannav1/NurtureCare-AI/blob/main/tests/test_core.py"
-              >Tests</a
-            >
-            cover the tracker and reminder logic.
+            I’m interested in applied machine learning, search and health technology. I expect to
+            graduate in 2029 and am looking for roles where I can build and test software with a
+            team.
           </p>
-        </article>
-        <article class="project">
-          <div>
-            <h3>
-              <a href="https://github.com/rishiprannav1/NICU_Hypoxia"
-                >NICU Hypoxia Dashboard<i class="out" aria-hidden="true"></i
-              ></a>
-            </h3>
-            <small>React · TypeScript · Supabase</small>
-          </div>
-          <p>
-            A dashboard for exploring simulated changes in neonatal vital signs. The prototype plots
-            trends and displays Gemini-generated risk summaries for demonstration only.
-          </p>
-        </article>
-        <article class="project">
-          <div>
-            <h3>
-              <a href="https://github.com/rishiprannav1/Guardian-Link"
-                >Guardian Link<i class="out" aria-hidden="true"></i
-              ></a>
-            </h3>
-            <small>React · TypeScript · Gemini</small>
-          </div>
-          <p>
-            A vehicle telemetry simulator that charts speed and acceleration, then shows how a
-            simulated impact can trigger an incident report.
-          </p>
-        </article>
-        <article class="project">
-          <div>
-            <h3>
-              <a href="https://github.com/rishiprannav1/Kaleidoscope"
-                >Kaleidoscope<i class="out" aria-hidden="true"></i
-              ></a>
-            </h3>
-            <small>JavaScript · p5.js</small>
-          </div>
-          <p>
-            A drawing tool that mirrors each brushstroke around a central point. Change the symmetry
-            with number keys and export the result as a PNG.
-          </p>
-        </article>
+          <a href="Rishi-Prannav-Resume.pdf" class="jump"
+            >View résumé (PDF) <svg><use href="#up" /></svg
+          ></a>
+        </div>
+        <div class="skills">
+          <h3>Skills in practice</h3>
+          <a href="threshold/"
+            ><strong
+              >Machine learning <svg><use href="#up" /></svg></strong
+            ><span>Python · scikit-learn · pandas · NumPy</span></a
+          >
+          <a href="search/"
+            ><strong
+              >Search &amp; visualization <svg><use href="#up" /></svg></strong
+            ><span>JavaScript · BM25 · HTML · CSS · Canvas</span></a
+          >
+          <a href="https://github.com/rishiprannav1/NICU_Hypoxia"
+            ><strong
+              >Application development <svg><use href="#up" /></svg></strong
+            ><span>React · TypeScript · Supabase · Streamlit</span></a
+          >
+        </div>
       </section>
     </main>
-    <footer>
-      <span>Rishi Prannav · Class of 2029</span>
-      <nav>
-        <a href="mailto:rishiprannav01@gmail.com">Email<i class="out" aria-hidden="true"></i></a
-        ><a href="https://www.linkedin.com/in/rishi-prannav-b3596a286/"
-          >LinkedIn<i class="out" aria-hidden="true"></i></a
-        ><a href="https://www.instagram.com/riotz_rishi/"
-          >Instagram<i class="out" aria-hidden="true"></i
-        ></a>
-      </nav>
+    <footer id="contact">
+      <div class="wrap">
+        <div class="cap">Contact</div>
+        <h2>Let’s work together.</h2>
+        <p>
+          Hiring for machine learning or software engineering? Send me a role description or a
+          project you’d like to discuss.
+        </p>
+        <div class="actions">
+          <a class="btn blue" href="mailto:rishiprannav01@gmail.com"
+            >rishiprannav01@gmail.com <svg><use href="#up" /></svg></a
+          ><button class="btn" type="button" id="share">
+            <svg><use href="#link" /></svg>Copy portfolio link
+          </button>
+        </div>
+        <div id="feedback" role="status"></div>
+        <div class="bottom">
+          <div class="social">
+            <a href="https://www.linkedin.com/in/rishi-prannav-b3596a286/">LinkedIn</a
+            ><a href="https://github.com/rishiprannav1">GitHub</a
+            ><a href="https://www.instagram.com/riotz_rishi/">Instagram</a>
+          </div>
+          <a href="#top"
+            >Back to top <svg style="transform: rotate(180deg)"><use href="#down" /></svg
+          ></a>
+        </div>
+      </div>
     </footer>
   </body>
 </html>

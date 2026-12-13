@@ -1,12 +1,12 @@
 # Rishi Prannav
 
-**AI & machine learning · Software development · Class of 2029**
+**Machine learning & software development · Expected graduation 2029**
 
-I build tools that help people understand what a model does. In [Threshold Lab](https://rishiprannav1.github.io/rishiprannav.github.io/threshold/), you can see how many valid claims get flagged when you lower a fraud detection cutoff. In [Search Lens](https://rishiprannav1.github.io/rishiprannav.github.io/search/), you can see why one project ranks above another.
+[**Explore my portfolio**](https://rishiprannav1.github.io/rishiprannav.github.io/) · [Résumé (PDF)](https://rishiprannav1.github.io/rishiprannav.github.io/Rishi-Prannav-Resume.pdf) · [LinkedIn](https://www.linkedin.com/in/rishi-prannav-b3596a286/) · [Email me](mailto:rishiprannav01@gmail.com)
 
-I’m looking for **AI/ML and software engineering internships**. My interests include information retrieval, large language models and health technology.
+I’m a student looking for **machine learning and software engineering internships or early-career roles**. I use Python, React and TypeScript to build tools that explain predictions and search rankings.
 
-[Portfolio](https://rishiprannav1.github.io/rishiprannav.github.io/) · [LinkedIn](https://www.linkedin.com/in/rishi-prannav-b3596a286/) · [Email me](mailto:rishiprannav01@gmail.com)
+In my auto claims experiment, lowering the cutoff from 50% to 10% caught **64 more fraud cases** and sent **458 more claims** for review. [Try the cutoff yourself](https://rishiprannav1.github.io/rishiprannav.github.io/threshold/) or [read how I measured the tradeoff](https://rishiprannav1.github.io/rishiprannav.github.io/threshold/#case-study).
 
 ## Tools I use
 

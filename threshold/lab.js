@@ -3,6 +3,8 @@ const pct = (n, d) => (d ? ((100 * n) / d).toFixed(1) + "%" : "N/A");
 const [fraud, valid] = counts[0];
 const slider = get("threshold");
 
+const initial = new URLSearchParams(location.search).get("cutoff");
+if (initial !== null && /^([0-9]{1,2}|100)$/.test(initial)) slider.value = initial;
 function update() {
   const [tp, fp] = counts[slider.valueAsNumber];
   get("cutoff").value = slider.value + "%";
