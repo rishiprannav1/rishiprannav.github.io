@@ -38,3 +38,32 @@ test("Increasing the threshold never adds claims to the review queue", () => {
     }),
   );
 });
+
+const portfolio = require("../search/projects");
+test("Latest work appears first and each project is searchable by name", () => {
+  const search = buildIndex(portfolio);
+  const latest = [
+    "CogniFace",
+    "Engine Optimization",
+    "NICU Hypoxia Dashboard",
+    "ECG Anomaly Detection",
+  ];
+  assert.deepEqual(
+    search("")
+      .slice(0, 4)
+      .map((row) => row.project.name),
+    latest,
+  );
+  assert.equal(new Set(portfolio.map((project) => project.name)).size, 10);
+  for (const name of latest) assert.equal(search(name)[0].project.name, name);
+});
+test("Portfolio links resolve to the right section, demonstration or repository", () => {
+  const page = fs.readFileSync(__dirname + "/../index.html", "utf8");
+  for (const project of portfolio) {
+    if (project.id) assert.ok(page.includes('id="' + project.id + '"'));
+    if (project.url.startsWith("#")) assert.equal(project.url, "#" + project.id);
+    else if (project.url.startsWith("https:"))
+      assert.ok(project.url.startsWith("https://github.com/rishiprannav1/"));
+    else assert.ok(fs.existsSync(__dirname + "/../" + project.url + "index.html"));
+  }
+});

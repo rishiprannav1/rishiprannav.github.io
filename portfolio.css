@@ -843,3 +843,163 @@ footer .btn:hover {
     transition: none !important;
   }
 }
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.highlight {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  --accent: #2648ed;
+  --tint: #edf2ff;
+}
+.highlight:nth-child(2) {
+  --accent: #7347ce;
+  --tint: #f1edff;
+}
+.highlight:nth-child(3) {
+  --accent: #007b78;
+  --tint: #e3f7f4;
+}
+.highlight:nth-child(4) {
+  --accent: #bb395f;
+  --tint: #ffedf2;
+}
+.stamp {
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  height: 125px;
+  position: relative;
+  background:
+    radial-gradient(color-mix(in srgb, var(--accent) 15%, transparent) 0.9px, transparent 0.9px)
+      center/14px 14px,
+    var(--tint);
+}
+.stamp span {
+  position: absolute;
+  top: 13px;
+  left: 17px;
+  font: 600 12px var(--mono);
+}
+.stamp svg {
+  height: 83px;
+  width: 83px;
+  stroke-width: 2.1;
+}
+.highlight h3 {
+  letter-spacing: -0.04em;
+  font-size: clamp(19px, 1.66vw, 22px);
+  margin: 22px 18px 10px;
+}
+.highlight p {
+  font-size: 15px;
+  line-height: 1.52;
+  margin: 0 18px 15px;
+}
+.highlight > p {
+  min-height: 4.56em;
+}
+.highlight details {
+  margin: 0 18px;
+}
+.highlight summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 0;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 640;
+}
+.highlight summary:after {
+  width: 25px;
+  height: 25px;
+  font-size: 20px;
+  background: var(--tint);
+  color: var(--accent);
+}
+.highlight .inside p {
+  margin-inline: 0;
+}
+.inside a {
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+@media (max-width: 1150px) {
+  .highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .highlight h3 {
+    font-size: 23px;
+  }
+  .highlight > p {
+    min-height: 3.04em;
+  }
+}
+@media (max-width: 790px) {
+  .highlight > p {
+    min-height: 4.56em;
+  }
+  .highlight h3 {
+    font-size: 20px;
+  }
+}
+@media (max-width: 640px) {
+  .highlights {
+    grid-template-columns: 1fr;
+  }
+  .highlight > p {
+    min-height: 0;
+  }
+  .stamp {
+    width: 75px;
+    height: 75px;
+    float: left;
+    margin: 16px 15px 15px 15px;
+    border-radius: 13px;
+  }
+  .stamp svg {
+    width: 47px;
+    height: 47px;
+  }
+  .stamp span {
+    display: none;
+  }
+  .highlight details {
+    clear: both;
+  }
+  .highlight h3 {
+    margin: 17px 16px 8px;
+  }
+  .highlight > p {
+    font-size: 14px;
+  }
+  .highlight summary {
+    padding: 11px 0;
+  }
+}
+@media (min-width: 641px) {
+  .highlight {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 4;
+    row-gap: 0;
+    align-self: stretch;
+  }
+  .highlight > p {
+    min-height: 0;
+  }
+  .highlight details {
+    align-self: start;
+  }
+}
+@media (min-width: 1151px) {
+  .highlight h3 {
+    font-size: clamp(18px, 1.49vw, 20px);
+  }
+}

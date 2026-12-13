@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Engine Optimization | Rishi Prannav</title>
+    <meta
+      name="description"
+      content="Compare biodiesel blends against diesel at five loads and see what a physics-informed model revealed about engine work and combustion timing."
+    />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="icon" href="../assets/mark.svg" />
+    <style>
+      .intro h1 {
+        font-size: clamp(38px, 7vw, 68px);
+      }
+      fieldset {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        min-width: 0;
+      }
+      legend {
+        font-weight: 700;
+        margin-bottom: 14px;
+      }
+      .options button[aria-pressed="true"] {
+        background: var(--green);
+        color: white;
+      }
+      #results {
+        display: grid;
+        gap: 18px;
+      }
+      .line {
+        display: grid;
+        grid-template-columns: 42px 1fr 113px;
+        gap: 12px;
+        align-items: center;
+        font-variant-numeric: tabular-nums;
+      }
+      .line span:last-child {
+        text-align: right;
+        font-weight: 580;
+      }
+      .track {
+        position: relative;
+        background: #eef1fb;
+        border-radius: 4px;
+        height: 24px;
+      }
+      .track:before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        height: 36px;
+        top: -6px;
+        background: #77809b;
+        width: 1px;
+      }
+      .track b {
+        display: block;
+        position: absolute;
+        top: 4px;
+        height: 16px;
+        border-radius: 3px;
+        background: var(--green);
+      }
+      .note {
+        margin-top: 22px;
+      }
+      .help h2 {
+        letter-spacing: -0.04em;
+      }
+      @media (max-width: 520px) {
+        .line {
+          font-size: 13px;
+          grid-template-columns: 30px 1fr 91px;
+          gap: 5px;
+        }
+        .options button {
+          padding: 7px 10px;
+        }
+      }
+    </style>
+  </head>
+  <body class="lab">
+    <header>
+      <a class="brand" href="../" aria-label="Rishi Prannav home"
+        ><img src="../assets/mark.svg" width="38" height="38" alt="" /><span>Rishi Prannav</span></a
+      >
+      <nav><a href="../#projects">Projects</a><a href="../#contact">Contact</a></nav>
+    </header>
+    <main>
+      <div class="intro">
+        <div class="eyebrow">Physics-informed machine learning</div>
+        <h1>Engine Optimization</h1>
+        <p>
+          Does changing the fuel blend change how a diesel engine runs? At the same load, combustion
+          timing revealed a clearer pattern than engine work.
+        </p>
+      </div>
+      <section class="panel">
+        <fieldset>
+          <legend>Compare fuels at a nominal load</legend>
+          <div class="options">
+            <button aria-pressed="true">0 kg</button><button aria-pressed="false">4 kg</button
+            ><button aria-pressed="false">8 kg</button><button aria-pressed="false">12 kg</button
+            ><button aria-pressed="false">16 kg</button>
+          </div>
+        </fieldset>
+        <div id="results" aria-live="polite"></div>
+        <p class="note">
+          The center line represents diesel. Bars show the difference in crank angle when combustion
+          reaches its midpoint (CA50). Blue extends left for earlier combustion. Orange extends
+          right for later combustion.
+        </p>
+      </section>
+      <section class="help">
+        <h2>What the comparison shows</h2>
+        <p>
+          In 13 of 14 comparisons, a biodiesel blend reached the midpoint of combustion earlier than
+          diesel at the same load. The exception was B10 at 4 kg. At 16 kg, the B20 and B30 results
+          were just 0.01° apart.
+        </p>
+        <p>
+          B10, B20 and B30 contain nominal biodiesel shares of 10%, 20% and 30%. The experiment
+          covered 20 conditions on one engine. The B30 pressure trace at 4 kg was nearly flat and
+          repeated across ten cycles, so the analysis excluded it.
+        </p>
+        <h3>Testing on unseen blends</h3>
+        <p>
+          The physics-informed model predicted cylinder pressure and adjusted the curve to agree
+          with estimated engine work. Each test held out a complete blend and kept all cycles of a
+          report together.
+        </p>
+        <p>
+          For indicated mean effective pressure, a measure of work per unit of engine displacement,
+          the load-only model had a lower mean absolute error than the physics-informed model (0.191
+          versus 0.208 bar). More repeat runs would be needed to recommend a blend.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <a href="../#projects">Back to projects</a><a href="../search/?q=engine">Search projects</a>
+    </footer>
+    <script>
+      const differences = [
+        [-0.05, -0.35, -1.22],
+        [0.76, -0.86, null],
+        [-0.1, -0.58, -0.81],
+        [-0.21, -0.33, -0.61],
+        [-0.51, -0.69, -0.68],
+      ];
+      const loads = document.querySelectorAll("button");
+      const results = document.querySelector("#results");
+      function compare(index) {
+        loads.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
+        results.replaceChildren();
+        differences[index].forEach((delta, i) => {
+          const row = document.createElement("div");
+          row.className = "line";
+          row.innerHTML =
+            '<strong></strong><div class="track" aria-hidden="true"><b></b></div><span></span>';
+          row.firstChild.textContent = "B" + 10 * (i + 1);
+          const bar = row.querySelector("b");
+          if (delta === null) {
+            row.lastChild.textContent = "Excluded";
+            bar.hidden = true;
+          } else {
+            const width = Math.abs(delta) * 40;
+            bar.style.width = width + "%";
+            bar.style.left = (delta < 0 ? 50 - width : 50) + "%";
+            if (delta > 0) bar.style.background = "var(--hot)";
+            row.lastChild.textContent =
+              Math.abs(delta).toFixed(2) + "° " + (delta < 0 ? "earlier" : "later");
+          }
+          results.append(row);
+        });
+      }
+      loads.forEach((button, i) => button.addEventListener("click", () => compare(i)));
+      compare(0);
+    </script>
+  </body>
+</html>

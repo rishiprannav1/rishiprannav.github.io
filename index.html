@@ -6,12 +6,12 @@
     <title>Rishi Prannav — Machine Learning &amp; Software Developer</title>
     <meta
       name="description"
-      content="Try Rishi Prannav’s machine learning and search demos, explore seven projects, and download his résumé. Open to internships and early-career roles."
+      content="Try Rishi Prannav’s machine learning and search demos, explore ten projects, and download his résumé. Open to internships and early-career roles."
     />
     <meta property="og:title" content="Rishi Prannav | Machine Learning &amp; Software Developer" />
     <meta
       property="og:description"
-      content="Explore seven projects, try the demos and download my résumé. Open to internships and early-career roles."
+      content="Explore ten projects, try the demos and download my résumé. Open to internships and early-career roles."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://rishiprannav1.github.io/rishiprannav.github.io/" />
@@ -78,7 +78,7 @@
           ><img src="assets/mark.svg" width="38" height="38" alt="" />Rishi Prannav</a
         >
         <nav aria-label="Primary">
-          <a href="#demos">Demos</a><a href="#projects">Projects</a><a href="#about">About</a>
+          <a href="#projects">Projects</a><a href="#demos">Demos</a><a href="#about">About</a>
         </nav>
         <a href="#contact" class="btn ink"
           >Get in touch <svg><use href="#up" /></svg
@@ -95,11 +95,11 @@
             <h1 id="name">Rishi Prannav<span>.</span></h1>
             <p class="role">Machine learning &amp; software developer</p>
             <p class="summary">
-              I use Python, React and TypeScript to build tools that explain model predictions and
-              search rankings. I’m a student graduating in 2029.
+              I build machine learning tools for face recognition, engine analysis and health
+              technology. I work with Python, React and TypeScript and graduate in 2029.
             </p>
             <div class="actions">
-              <a href="#demos" class="btn blue"
+              <a href="#projects" class="btn blue"
                 >Explore my work <svg><use href="#down" /></svg></a
               ><a class="btn" href="Rishi-Prannav-Resume.pdf" download
                 ><svg><use href="#download" /></svg>Download résumé</a
@@ -130,12 +130,145 @@
           </div>
         </section>
       </div>
+      <section class="wrap block" id="projects">
+        <div class="cap">Portfolio</div>
+        <div class="heading">
+          <h2>Latest projects</h2>
+          <a href="search/?q="
+            >Search all 10 <svg><use href="#glass" /></svg
+          ></a>
+        </div>
+        <div class="highlights">
+          <article id="cogniface" class="highlight">
+            <div class="stamp">
+              <span>01</span
+              ><svg viewBox="0 0 80 80" aria-hidden="true">
+                <path
+                  d="M9 27V15a6 6 0 0 1 6-6h12m26 0h12a6 6 0 0 1 6 6v12m0 26v12a6 6 0 0 1-6 6H53m-26 0H15a6 6 0 0 1-6-6V53"
+                />
+                <path
+                  d="M22 30 30 17h20l8 13-3 21-15 13-15-13zM22 30l18 14 18-14M30 17l10 27 10-27M25 51l15-7 15 7-15 3z"
+                />
+                <circle cx="31" cy="34" r="2" fill="currentColor" />
+                <circle cx="49" cy="34" r="2" fill="currentColor" />
+              </svg>
+            </div>
+            <h3>CogniFace</h3>
+            <p>A webcam prototype that connects familiar faces with stored memories.</p>
+            <details>
+              <summary>How it works</summary>
+              <div class="inside">
+                <p>
+                  MTCNN locates the face. A pretrained network converts it into a 512-dimensional
+                  vector, and a neural classifier matches it to one of 11 enrolled identities.
+                </p>
+                <p>
+                  The prototype looks up saved relationships and episodes for the matched person. A
+                  separate graph neural network studies relationships between people and events. The
+                  webcam demo has only been tested on a small local dataset.
+                </p>
+                <a class="jump" href="mailto:rishiprannav01@gmail.com?subject=CogniFace"
+                  >Discuss this project<svg><use href="#mail" /></svg
+                ></a>
+              </div>
+            </details>
+          </article>
+          <article id="engine" class="highlight">
+            <div class="stamp">
+              <span>02</span
+              ><svg viewBox="0 0 80 80" aria-hidden="true">
+                <path d="M9 66h62M9 66V12" />
+                <path d="M10 59C35 59 34 16 44 16s3 40 27 40" />
+                <path d="M10 60C34 60 31 27 40 27s14 32 31 32" stroke-dasharray="4 4" />
+                <circle cx="44" cy="16" r="3" fill="currentColor" />
+              </svg>
+            </div>
+            <h3>Engine Optimization</h3>
+            <p>Comparing biodiesel blends at the same engine load using cylinder pressure.</p>
+            <details>
+              <summary>How it works</summary>
+              <div class="inside">
+                <p>
+                  The study compared diesel with three biodiesel blends at five loads. After
+                  excluding a faulty pressure trace, 19 operating conditions remained for analysis.
+                </p>
+                <p>
+                  A physics-informed model related pressure curves to engine work. Load explained
+                  more of the variation in work than blend percentage. Combustion timing was a
+                  clearer way to compare fuels at the same load.
+                </p>
+                <a class="jump" href="engine/"
+                  >Explore the data<svg><use href="#up" /></svg
+                ></a>
+              </div>
+            </details>
+          </article>
+          <article id="nicu" class="highlight">
+            <div class="stamp">
+              <span>03</span
+              ><svg viewBox="0 0 80 80" aria-hidden="true">
+                <rect x="7" y="13" width="66" height="46" rx="6" />
+                <path d="M16 37h11l5-11 7 21 6-16 5 6h14M40 59v9m-14 0h28" />
+              </svg>
+            </div>
+            <h3>NICU Hypoxia Dashboard</h3>
+            <p>A dashboard for exploring changes in simulated neonatal vital signs.</p>
+            <details>
+              <summary>How it works</summary>
+              <div class="inside">
+                <p>
+                  The React dashboard plots simulated vital signs at five-second intervals. It uses
+                  Supabase for storage and Gemini for experimental summaries.
+                </p>
+                <p>
+                  The simulation illustrates how a monitoring interface might present a change in
+                  oxygen levels. It has no clinical validation.
+                </p>
+                <a class="jump" href="https://github.com/rishiprannav1/NICU_Hypoxia"
+                  >View source on GitHub<svg><use href="#up" /></svg
+                ></a>
+              </div>
+            </details>
+          </article>
+          <article id="ecg" class="highlight">
+            <div class="stamp">
+              <span>04</span
+              ><svg viewBox="0 0 80 80" aria-hidden="true">
+                <path opacity=".4" d="M8 24h64M8 40h64M8 56h64M24 8v64M40 8v64M56 8v64" />
+                <path d="M3 42h9q5-14 10 0h7l4 8 5-37 6 51 5-22h5q8-23 14 0h9" />
+              </svg>
+            </div>
+            <h3>ECG Anomaly Detection</h3>
+            <p>Testing how noise affects heartbeat classification on a Raspberry Pi 5.</p>
+            <details>
+              <summary>How it works</summary>
+              <div class="inside">
+                <p>
+                  Our team compared Random Forest and support vector machine classifiers on recorded
+                  heartbeats from the MIT-BIH Arrhythmia Database. We examined how signal noise
+                  affected each class of heartbeat.
+                </p>
+                <p>
+                  The prototype uses a Raspberry Pi 5, a web dashboard and an LCD connected over
+                  I²C. It replays recorded ECG data from record 208 for a classroom demonstration.
+                  It does not monitor patients.
+                </p>
+                <a
+                  class="jump"
+                  href="mailto:rishiprannav01@gmail.com?subject=ECG%20Anomaly%20Detection"
+                  >Discuss this project<svg><use href="#mail" /></svg
+                ></a>
+              </div>
+            </details>
+          </article>
+        </div>
+      </section>
       <section class="wrap block" id="demos">
         <div class="cap">Live demos</div>
         <div class="heading">
           <h2>Try my work</h2>
-          <a href="#projects"
-            >All projects <svg><use href="#down" /></svg
+          <a href="#archive"
+            >More projects <svg><use href="#down" /></svg
           ></a>
         </div>
         <div class="twins">
@@ -179,7 +312,7 @@
                   id="terms"
                   maxlength="96"
                   placeholder="Try React or health"
-                  value="Python fraud"
+                  value="ECG health"
                 />
               </div>
               <div class="ranking" aria-live="polite"></div>
@@ -188,7 +321,7 @@
               <div class="cap">Information retrieval</div>
               <h3>Search Lens</h3>
               <p>
-                Why did one project rank above another? Search seven projects, then inspect how each
+                Why did one project rank above another? Search ten projects, then inspect how each
                 word contributes to its BM25 relevance score.
               </p>
               <div class="between">
@@ -204,16 +337,16 @@
           </article>
         </div>
       </section>
-      <section class="wrap block" id="projects">
+      <section class="wrap block" id="archive">
         <div class="cap">Project archive</div>
         <div class="heading">
-          <h2>Selected work</h2>
+          <h2>Earlier work</h2>
           <a href="https://github.com/rishiprannav1?tab=repositories"
             >GitHub <svg><use href="#up" /></svg
           ></a>
         </div>
         <div class="filters" role="group" aria-label="Project filters">
-          <button aria-pressed="true" data-filter="all">All work</button
+          <button aria-pressed="true" data-filter="all">All earlier work</button
           ><button aria-pressed="false" data-filter="ml">AI &amp; data</button
           ><button aria-pressed="false" data-filter="web">Web development</button
           ><button aria-pressed="false" data-filter="health">Health tech</button>
@@ -221,7 +354,7 @@
         <div id="list"></div>
         <noscript
           ><a href="https://github.com/rishiprannav1/rishiprannav1"
-            >Browse the seven projects on GitHub</a
+            >Browse the ten projects on GitHub</a
           ></noscript
         >
       </section>

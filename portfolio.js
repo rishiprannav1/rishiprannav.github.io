@@ -48,51 +48,39 @@ function search() {
 terms.addEventListener("input", search);
 search();
 
-const notes = [
-  [
-    "ml web",
-    "At a 50% cutoff, the model flagged 245 claims. Of those, 147 were labeled fraudulent. Each claim was scored by a model trained on the other four folds to keep evaluation data separate from preprocessing and training.",
-  ],
-  [
-    "web",
-    "The browser builds an index over project names, descriptions and skills. The demo lets you adjust the weight of document length and inspect how rare terms affect the score.",
-  ],
-  [
-    "ml",
-    "The training script compares logistic regression, random forest, decision tree, KNN, Naive Bayes and SVM. Threshold Lab builds on the same dataset with a separate evaluation pipeline focused on precision and recall.",
-  ],
-  [
-    "ml health",
-    "A six-event synthetic log becomes a summary of two feeds, 2.5 hours of sleep and two diaper changes. Three tests cover summaries, reminders and the review flag. This hackathon demo uses rules and has no clinical validation.",
-  ],
-  [
-    "health web ml",
-    "The React interface updates simulated vitals every five seconds. It separates charting, Gemini summaries and Supabase storage to explore how a monitoring interface might work. For demonstration only.",
-  ],
-  [
-    "web ml",
-    "The simulation keeps a rolling history of 30 readings. Triggering a mock collision pauses the stream so the app can use the impact reading to generate a Gemini incident summary.",
-  ],
-  [
-    "web",
-    "The canvas rotates and mirrors each stroke around a center point. Number keys change the symmetry, C clears the drawing and S exports a PNG.",
-  ],
-];
-projects.forEach((project, index) => {
+function addLink(parent, project) {
+  const a = add(parent, "a", project.action || "View source on GitHub", "jump");
+  a.href = project.url;
+  const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  icon.innerHTML = '<use href="#up"/>';
+  a.append(icon);
+}
+const featured = projects.filter((project) => project.id);
+const archive = projects.filter((project) => !project.id);
+function openProject() {
+  const chosen = featured.find(
+    (project) => project.url === location.hash || "#" + project.id === location.hash,
+  );
+  if (chosen) {
+    const el = byId(chosen.id).querySelector("details");
+    el.open = true;
+    el.closest("article").scrollIntoView({ block: "nearest" });
+  }
+}
+window.addEventListener("hashchange", openProject);
+openProject();
+archive.forEach((project, index) => {
   const item = add(byId("list"), "details", "");
-  item.dataset.categories = notes[index][0];
+  item.dataset.categories = project.categories;
   const head = add(item, "summary", "");
-  add(head, "span", String(index + 1).padStart(2, "0"), "num");
+  add(head, "span", String(index + featured.length + 1).padStart(2, "0"), "num");
   add(head, "strong", project.name);
   const tags = add(head, "span", "", "tags");
   for (const label of project.skills.split(", ").slice(0, 3)) add(tags, "span", label);
   const detail = add(item, "div", "", "detail");
   add(detail, "p", project.description);
-  add(detail, "p", notes[index][1]);
-  const a = add(detail, "a", index < 2 ? "Open live demo" : "View source on GitHub", "jump");
-  a.href = project.url;
-  a.append(document.querySelector(".heading svg").cloneNode(true));
-  a.lastChild.querySelector("use").setAttribute("href", "#up");
+  add(detail, "p", project.details);
+  addLink(detail, project);
 });
 for (const button of document.querySelectorAll("[data-filter]")) {
   button.addEventListener("click", () => {

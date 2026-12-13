@@ -1,12 +1,7 @@
 const rank = buildIndex(
-  projects.map((project, i) => ({
+  projects.map((project) => ({
     ...project,
-    url:
-      i === 1
-        ? github + "rishiprannav.github.io/tree/main/search"
-        : i === 0
-          ? "../threshold/"
-          : project.url,
+    url: project.source || new URL(project.url, new URL("../", location.href)).href,
   })),
 );
 const get = (id) => document.getElementById(id);

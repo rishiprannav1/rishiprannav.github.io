@@ -4,9 +4,14 @@
 
 [**Explore my portfolio**](https://rishiprannav1.github.io/rishiprannav.github.io/) · [Résumé (PDF)](https://rishiprannav1.github.io/rishiprannav.github.io/Rishi-Prannav-Resume.pdf) · [LinkedIn](https://www.linkedin.com/in/rishi-prannav-b3596a286/) · [Email me](mailto:rishiprannav01@gmail.com)
 
-I’m a student looking for **machine learning and software engineering internships or early-career roles**. I use Python, React and TypeScript to build tools that explain predictions and search rankings.
+I’m a student looking for **machine learning and software engineering internships or early-career roles**. I use Python, React and TypeScript to build machine learning tools and interactive dashboards.
 
-In my auto claims experiment, lowering the cutoff from 50% to 10% caught **64 more fraud cases** and sent **458 more claims** for review. [Try the cutoff yourself](https://rishiprannav1.github.io/rishiprannav.github.io/threshold/) or [read how I measured the tradeoff](https://rishiprannav1.github.io/rishiprannav.github.io/threshold/#case-study).
+## Latest projects
+
+- **[CogniFace](https://rishiprannav1.github.io/rishiprannav.github.io/#cogniface)** — A webcam prototype that matches a face to an enrolled identity and retrieves stored relationships and memories.
+- **[Engine Optimization](https://rishiprannav1.github.io/rishiprannav.github.io/engine/)** — Compare three biodiesel blends with diesel at five loads. In 13 of 14 matched comparisons, combustion reached its midpoint earlier with biodiesel.
+- **[NICU Hypoxia Dashboard](https://github.com/rishiprannav1/NICU_Hypoxia)** — A React and TypeScript prototype that visualizes simulated neonatal vital signs and experimental risk summaries.
+- **[ECG Anomaly Detection](https://rishiprannav1.github.io/rishiprannav.github.io/#ecg)** — A Raspberry Pi 5 team project comparing Random Forest and SVM classifiers on noisy ECG recordings from MIT-BIH.
 
 ## Tools I use
 
@@ -24,12 +29,13 @@ In my auto claims experiment, lowering the cutoff from 50% to 10% caught **64 mo
 | Try it | What to explore | Source |
 | --- | --- | --- |
 | [Threshold Lab](https://rishiprannav1.github.io/rishiprannav.github.io/threshold/) | Compare precision, recall and review workload across 1,000 claims using out-of-fold predictions. | [Python pipeline](https://github.com/rishiprannav1/rishiprannav.github.io/blob/main/threshold/evaluate.py) |
-| [Search Lens](https://rishiprannav1.github.io/rishiprannav.github.io/search/) | Search seven projects with BM25 and inspect each word’s contribution to the ranking. | [JavaScript ranker](https://github.com/rishiprannav1/rishiprannav.github.io/blob/main/search/rank.js) |
+| [Search Lens](https://rishiprannav1.github.io/rishiprannav.github.io/search/) | Search ten projects with BM25 and inspect each word’s contribution to the ranking. | [JavaScript ranker](https://github.com/rishiprannav1/rishiprannav.github.io/blob/main/search/rank.js) |
+
+[Read the fraud detection case study](https://rishiprannav1.github.io/rishiprannav.github.io/threshold/#case-study)
 
 ## More work
 
 - **[Insurance Fraud Detection](https://github.com/rishiprannav1/insurance_fraud_detection/blob/main/model.py)** — Compared six classifiers on auto claims with five-fold cross-validation.
 - **[NurtureCare AI](https://github.com/rishiprannav1/NurtureCare-AI)** — Built a Streamlit hackathon prototype that summarizes synthetic newborn care logs and generates reminders. [See the tests](https://github.com/rishiprannav1/NurtureCare-AI/blob/main/tests/test_core.py).
-- **[NICU Hypoxia Dashboard](https://github.com/rishiprannav1/NICU_Hypoxia)** — Visualized simulated vital signs and Gemini-generated risk summaries in a React and TypeScript prototype.
 - **[Guardian Link](https://github.com/rishiprannav1/Guardian-Link)** — Charted simulated vehicle telemetry and connected impact events to a report generator.
 - **[Kaleidoscope](https://github.com/rishiprannav1/Kaleidoscope)** — Created a p5.js drawing tool with adjustable symmetry and PNG export.
