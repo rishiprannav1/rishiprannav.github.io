@@ -7,6 +7,7 @@
     <title>Threshold Lab | Rishi Prannav</title>
     <link rel="stylesheet" href="../style.css" />
     <script defer src="counts.js"></script>
+    <script defer src="capacity.js"></script>
     <script defer src="lab.js"></script>
   </head>
   <body class="lab">
@@ -53,6 +54,32 @@
           <p id="summary"></p>
         </div>
       </section>
+      <section class="panel help" id="capacity" aria-labelledby="planner">
+        <div class="eyebrow">Review capacity</div>
+        <h2 id="planner">How many claims can you check?</h2>
+        <p>
+          Set a limit for this batch of 1,000. Compare all 101 cutoffs to find the one that
+          caught the most fraud within that limit.
+        </p>
+        <div class="pair">
+          <label for="limit"><strong>Maximum reviews</strong></label>
+          <output id="budget" for="limit"></output>
+        </div>
+        <input type="range" id="limit" min="0" max="1000" value="300" />
+        <div role="status">
+          <div class="stats">
+            <div><span class="stat">Cutoff</span><b id="best"></b></div>
+            <div><span class="stat">Reviews</span><b id="reviews"></b></div>
+            <div><span class="stat">Caught</span><b id="found"></b></div>
+          </div>
+          <p id="outcome"></p>
+        </div>
+        <button type="button" id="apply">Inspect this cutoff</button>
+        <p class="note">
+          Ties favor fewer reviews, then the lowest equivalent cutoff. This example uses known
+          outcomes. A future batch could have a different workload and detection rate.
+        </p>
+      </section>
       <section class="help" id="case-study">
         <div class="eyebrow">Project notes · Rishi Prannav</div>
         <h2>Why 75.3% accuracy can miss every fraud case</h2>
@@ -78,7 +105,7 @@
           <strong>Recall</strong> measures how much of the fraud the model caught.
         </p>
         <p>
-          I trained a logistic regression model using five stratified folds. Each claim was scored
+          The experiment used logistic regression with five stratified folds. Each claim was scored
           once by a model that had never seen it. The page uses aggregate counts from those
           predictions. Several cutoffs can produce identical results when no scores fall between
           them.
