@@ -1,6 +1,14 @@
 // BM25 with positive inverse document frequency and one vote per query term.
 function tokens(text) {
-  return text.toLowerCase().match(/[a-z0-9]+/g) || [];
+  // Use the same canonical spellings in the index and in each query.
+  // NFKC folds the superscript in I²C into an ordinary 2.
+  const normalized = text
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/\bsklearn\b/g, "scikit learn")
+    .replace(/\bp5js\b/g, "p5 js")
+    .replace(/\bhealthcare\b/g, "health");
+  return normalized.match(/[a-z0-9]+/g) || [];
 }
 
 function buildIndex(projects) {

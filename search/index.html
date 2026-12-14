@@ -43,7 +43,7 @@
         <div class="options">
           <button>ECG</button><button>Engine</button><button>CogniFace</button
           ><button>Python fraud</button><button>React health</button><button>JavaScript</button
-          ><button data-all>All projects</button>
+          ><button>Computer vision</button><button>I2C</button><button data-all>All projects</button>
         </div>
         <div class="pair">
           <label for="length">Length normalization (b)</label
@@ -64,9 +64,13 @@
           fraud, so a match on fraud contributes more when other factors are equal.
         </p>
         <p>
-          Search runs locally over each title, description and list of skills. It matches any exact
-          word, ignores case and counts repeated query terms once. Bars show scores relative to the
-          top result for this query. Scores are sums of term weights, not probabilities.
+          Search runs locally over each title, description and list of skills. The index treats I²C
+          and I2C as the same term. It also recognizes sklearn, p5js and healthcare as alternate
+          spellings of scikit-learn, p5.js and health.
+        </p>
+        <p>
+          Any matching word can return a project. Repeated search terms count once. The score is
+          the sum of the matching term weights. Each bar compares that score with the top result.
         </p>
       </section>
     </main>
