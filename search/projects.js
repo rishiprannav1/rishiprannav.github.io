@@ -3,7 +3,7 @@ const projects = [
     id: "cogniface",
     name: "CogniFace",
     intro: "A webcam prototype that connects familiar faces with stored memories.",
-    skills: "CNN, ANN, GNN, face recognition, MTCNN, memory retrieval",
+    skills: "CNN, ANN, GNN, face recognition, MTCNN, memory retrieval, computer vision, deep learning",
     categories: "ml",
     description:
       "MTCNN locates the face. A pretrained network converts it into a 512-dimensional vector, and a neural classifier matches it to one of 11 enrolled identities.",
