@@ -1,10 +1,10 @@
 # Rishi Prannav
 
-**Machine learning & software development · Expected graduation 2029**
+**Machine learning & software development**
 
 [**Explore my portfolio**](https://rishiprannav1.github.io/rishiprannav.github.io/) · [Résumé (PDF)](https://rishiprannav1.github.io/rishiprannav.github.io/Rishi-Prannav-Resume.pdf) · [LinkedIn](https://www.linkedin.com/in/rishi-prannav-b3596a286/) · [Email me](mailto:rishiprannav01@gmail.com)
 
-I’m a student looking for **machine learning and software engineering internships or early-career roles**. I use Python, React and TypeScript to build machine learning tools and interactive dashboards.
+I study AI and Data Science at Amrita Vishwa Vidyapeetham, with a focus on medical engineering. I’m interested in computer vision, signal processing and robotics. I use Python to explore data and React and TypeScript to build interactive tools.
 
 ## Latest projects
 
