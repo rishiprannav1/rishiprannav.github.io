@@ -34,3 +34,26 @@ for (const button of document.querySelectorAll("button[data-value]")) {
   });
 }
 update();
+
+const limit = get("limit");
+function showPlan() {
+  const capacity = limit.valueAsNumber;
+  const plan = planReviews(counts, capacity);
+  // The published table includes a zero-review row, so every limit is feasible.
+  get("budget").value = capacity;
+  get("best").textContent = plan.cutoff + "%";
+  get("reviews").textContent = plan.reviews;
+  get("found").textContent = plan.caught;
+  get("outcome").textContent =
+    plan.falseAlarms + " false alarms · " + (fraud - plan.caught) + " fraud cases missed · " +
+    (capacity - plan.reviews) + " unused review slots";
+  get("apply").textContent = "Inspect " + plan.cutoff + "% cutoff";
+}
+limit.addEventListener("input", showPlan);
+get("apply").addEventListener("click", () => {
+  slider.value = planReviews(counts, limit.valueAsNumber).cutoff;
+  update();
+  slider.focus({ preventScroll: true });
+  slider.closest("section").scrollIntoView({ block: "start" });
+});
+showPlan();
