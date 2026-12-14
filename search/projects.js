@@ -27,9 +27,9 @@ const projects = [
   {
     name: "NICU Hypoxia Dashboard",
     url: "https://github.com/rishiprannav1/NICU_Hypoxia",
-    skills: "React, TypeScript, Supabase, Gemini, AI, health",
+    skills: "Data visualization, Simulation, Health, Supabase, Gemini, AI",
     description:
-      "The React dashboard plots simulated vital signs at five-second intervals. It uses Supabase for storage and Gemini for experimental summaries.",
+      "The dashboard plots simulated vital signs every five seconds. The team used React and TypeScript for the interface, Supabase for storage and Gemini for experimental summaries.",
     categories: "health web ml",
     details:
       "The simulation illustrates how a monitoring interface might present a change in oxygen levels. It has no clinical validation.",
@@ -94,8 +94,8 @@ const projects = [
   {
     name: "Guardian Link",
     url: "https://github.com/rishiprannav1/Guardian-Link",
-    skills: "React, TypeScript, Gemini, AI",
-    description: "Chart simulated vehicle telemetry and generate a report after a mock impact.",
+    skills: "Telemetry, Charts, Simulation, Gemini, AI",
+    description: "This vehicle simulator charts telemetry and generates a report after a mock impact. Its interface uses React and TypeScript.",
     categories: "web ml",
     details:
       "The simulation keeps a rolling history of 30 readings. Triggering a mock collision pauses the stream so the app can use the impact reading to generate a Gemini incident summary.",
