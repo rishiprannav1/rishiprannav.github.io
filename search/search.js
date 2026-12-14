@@ -21,7 +21,7 @@ function render() {
     ? rows.length +
       (rows.length === 1 ? " project" : " projects") +
       (query ? " matched" : " in the index")
-    : "No matches. Try Python, React or health.";
+    : "No matches. Try Python, ECG or health.";
   get("results").replaceChildren();
   for (const { project, score, terms } of rows) {
     const article = add(get("results"), "article", "", "result");

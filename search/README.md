@@ -1,6 +1,6 @@
 # Search Lens
 
-[Open the demo](https://rishiprannav1.github.io/rishiprannav.github.io/search/) and try **React health**. A project matching both terms competes with projects matching just one. Adjust length normalization to compare their scores.
+[Open the demo](https://rishiprannav1.github.io/rishiprannav.github.io/search/) and try **ECG health**. A project matching both terms competes with projects matching just one. Adjust length normalization to compare their scores.
 
 [rank.js](rank.js) indexes the titles, descriptions and skills in [projects.js](projects.js) once, then computes a BM25 score for each project. The collection is small enough to scan locally. Searches stay in the browser.
 

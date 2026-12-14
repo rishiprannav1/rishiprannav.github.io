@@ -33,7 +33,7 @@ function search() {
   results.replaceChildren();
   byId("inspect").href = "search/?q=" + encodeURIComponent(query);
   if (!rows.length) {
-    add(results, "p", "No matches. Try Python, health or React.");
+    add(results, "p", "No matches. Try Python, health or ECG.");
     return;
   }
   for (const { project, score } of rows) {
